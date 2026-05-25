@@ -26,9 +26,9 @@ const ICONS = {
 };
 
 const TYPE_STYLES = {
-  success: "bg-emerald-500/20 border-emerald-500/40 text-emerald-300",
-  error: "bg-red-500/20 border-red-500/40 text-red-300",
-  info: "bg-blue-500/20 border-blue-500/40 text-blue-300",
+  success: "bg-white border-emerald-200 text-emerald-700 shadow-xl",
+  error: "bg-white border-red-200 text-red-700 shadow-xl",
+  info: "bg-white border-blue-200 text-blue-700 shadow-xl",
 };
 
 function ToastItem({ toast, onRemove }) {

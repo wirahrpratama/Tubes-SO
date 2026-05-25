@@ -3,83 +3,68 @@
 /* ===== Custom Theme via Tailwind v4 CSS-first config ===== */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Extended color palette */
-  --color-surface-900: #0a0e1a;
-  --color-surface-800: #111827;
-  --color-surface-700: #1e293b;
-  --color-surface-600: #334155;
+  /* Refined surface palette (Light Mode) */
+  --color-surface-950: #f8fafc; /* Page Background */
+  --color-surface-900: #ffffff; /* Card / Component Background */
+  --color-surface-850: #f1f5f9; /* Table Header / Alternating / Sub-card */
+  --color-surface-800: #e2e8f0; /* Default Border */
+  --color-surface-750: #cbd5e1; /* Secondary border/divider */
+  --color-surface-700: #94a3b8; /* Placeholder / Borders focus */
+  --color-surface-600: #64748b; /* Subtext */
 
-  --color-fcfs: #3b82f6;
-  --color-sjf: #10b981;
-  --color-rr: #f59e0b;
-  --color-priority: #8b5cf6;
+  /* Algorithm accent colors - keeping them vibrant but clear on light mode */
+  --color-fcfs: #4f46e5;
+  --color-sjf: #0d9488;
+  --color-rr: #d97706;
+  --color-priority: #7c3aed;
 
-  --color-accent: #6366f1;
-  --color-accent-light: #818cf8;
+  --color-accent: #4f46e5;
+  --color-accent-light: #c7d2fe;
 }
 
 /* ===== Base Styles ===== */
 @layer base {
   * {
     scrollbar-width: thin;
-    scrollbar-color: #334155 transparent;
+    scrollbar-color: #cbd5e1 transparent;
   }
 
   ::selection {
-    background-color: rgba(99, 102, 241, 0.3);
-    color: #e2e8f0;
+    background-color: rgba(79, 70, 229, 0.15);
+    color: #1e1b4b;
   }
 }
 
 /* ===== Custom Utilities ===== */
 @layer utilities {
-  .glass {
-    background: rgba(17, 24, 39, 0.6);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+  /* Clean card surface */
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
   }
 
-  .glass-light {
-    background: rgba(30, 41, 59, 0.5);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  /* Lighter card variant */
+  .card-light {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
   }
 
-  .glow-blue {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.15), 0 0 60px rgba(59, 130, 246, 0.05);
-  }
-
-  .glow-accent {
-    box-shadow: 0 0 20px rgba(99, 102, 241, 0.2), 0 0 60px rgba(99, 102, 241, 0.05);
-  }
-
-  .gradient-border {
-    position: relative;
-  }
-
-  .gradient-border::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(139, 92, 246, 0.1), transparent);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
+  /* Subtle top-accent border */
+  .card-accent {
+    border-top: 2px solid rgba(79, 70, 229, 0.5);
   }
 
   .animate-fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
+    animation: fadeIn 0.4s ease-out forwards;
   }
 
   .animate-slide-up {
-    animation: slideUp 0.5s ease-out forwards;
-  }
-
-  .animate-pulse-slow {
-    animation: pulse 3s ease-in-out infinite;
+    animation: slideUp 0.4s ease-out forwards;
   }
 }
 
@@ -96,21 +81,11 @@
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
   }
 }
 
@@ -129,8 +104,8 @@
 }
 
 .gantt-block:hover {
-  transform: scaleY(1.1);
-  filter: brightness(1.2);
+  transform: scaleY(1.08);
+  filter: brightness(0.95);
   z-index: 10;
 }
 
@@ -158,16 +133,26 @@
 }
 
 .toast-enter {
-  animation: toastIn 0.35s ease-out forwards;
+  animation: toastIn 0.3s ease-out forwards;
 }
 
 .toast-exit {
-  animation: toastOut 0.3s ease-in forwards;
+  animation: toastOut 0.25s ease-in forwards;
 }
 
 /* ===== Skeleton Loader ===== */
 .skeleton {
-  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ===== Hide browser spin buttons for type="number" to avoid squishing numbers in small tables ===== */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
 }

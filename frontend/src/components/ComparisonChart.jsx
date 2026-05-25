@@ -51,7 +51,7 @@ export default function ComparisonChart({ simulationData }) {
             title: {
               display: true,
               text: chart.label,
-              color: "#e2e8f0",
+              color: "#1e293b",
               font: {
                 family: "Inter, sans-serif",
                 size: 14,
@@ -76,7 +76,7 @@ export default function ComparisonChart({ simulationData }) {
         };
 
         return (
-          <div key={chart.key} className="glass rounded-2xl p-5 gradient-border">
+          <div key={chart.key} className="card p-6 shadow-sm">
             <div className="h-64">
               <Bar data={data} options={options} />
             </div>

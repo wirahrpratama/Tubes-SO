@@ -5,28 +5,28 @@ import { useMemo } from "react";
  */
 
 const ALGO_COLORS = {
-  fcfs: { bg: "bg-blue-500", text: "text-blue-100", idle: "bg-slate-700" },
-  sjf: { bg: "bg-emerald-500", text: "text-emerald-100", idle: "bg-slate-700" },
-  round_robin: { bg: "bg-amber-500", text: "text-amber-100", idle: "bg-slate-700" },
-  priority: { bg: "bg-purple-500", text: "text-purple-100", idle: "bg-slate-700" },
+  fcfs: { bg: "bg-indigo-600", text: "text-indigo-100", idle: "bg-slate-700" },
+  sjf: { bg: "bg-teal-600", text: "text-teal-100", idle: "bg-slate-700" },
+  round_robin: { bg: "bg-amber-600", text: "text-amber-100", idle: "bg-slate-700" },
+  priority: { bg: "bg-purple-600", text: "text-purple-100", idle: "bg-slate-700" },
 };
 
 const PROCESS_SHADES = {
   fcfs: [
-    "bg-blue-500", "bg-blue-600", "bg-blue-400", "bg-sky-500",
-    "bg-blue-700", "bg-cyan-500", "bg-sky-600", "bg-blue-300",
+    "bg-indigo-500", "bg-indigo-600", "bg-indigo-400", "bg-indigo-700",
+    "bg-blue-500", "bg-blue-600", "bg-sky-500", "bg-indigo-300",
   ],
   sjf: [
-    "bg-emerald-500", "bg-emerald-600", "bg-green-500", "bg-teal-500",
-    "bg-emerald-400", "bg-green-600", "bg-teal-600", "bg-emerald-700",
+    "bg-teal-500", "bg-teal-600", "bg-teal-400", "bg-teal-700",
+    "bg-emerald-500", "bg-emerald-600", "bg-cyan-600", "bg-teal-300",
   ],
   round_robin: [
-    "bg-amber-500", "bg-orange-500", "bg-yellow-500", "bg-amber-600",
-    "bg-orange-400", "bg-yellow-600", "bg-amber-400", "bg-orange-600",
+    "bg-amber-500", "bg-amber-600", "bg-amber-400", "bg-amber-700",
+    "bg-orange-500", "bg-orange-600", "bg-yellow-500", "bg-amber-300",
   ],
   priority: [
-    "bg-purple-500", "bg-violet-500", "bg-fuchsia-500", "bg-purple-600",
-    "bg-violet-400", "bg-fuchsia-600", "bg-purple-400", "bg-violet-600",
+    "bg-purple-500", "bg-purple-600", "bg-purple-400", "bg-purple-700",
+    "bg-violet-500", "bg-violet-600", "bg-fuchsia-600", "bg-purple-300",
   ],
 };
 
@@ -62,15 +62,15 @@ export default function GanttChart({ gantt, algorithmKey, title }) {
 
   return (
     <div className="animate-slide-up">
-      <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+      <h4 className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-4 flex items-center gap-2">
         <span className={`w-2 h-2 rounded-full ${colors.bg}`}></span>
         {title}
       </h4>
 
-      <div className="overflow-x-auto pb-2">
-        <div className="min-w-[400px]">
-          {/* Gantt blocks */}
-          <div className="flex h-11 rounded-xl overflow-hidden shadow-inner bg-slate-900/50">
+      <div className="overflow-x-auto pb-3">
+        <div className="min-w-[400px] px-4">
+          {/* Gantt blocks track */}
+          <div className="flex h-11 rounded-lg overflow-hidden shadow-sm bg-surface-850 border border-surface-800">
             {gantt.map((block, idx) => {
               const width = ((block.end - block.start) / timeRange) * 100;
               const isIdle = block.process === "Idle";
@@ -78,20 +78,22 @@ export default function GanttChart({ gantt, algorithmKey, title }) {
               return (
                 <div
                   key={idx}
-                  className={`gantt-block relative flex items-center justify-center ${isIdle ? "bg-slate-800/80" : processColorMap[block.process] || colors.bg} ${isIdle ? "text-slate-500" : colors.text} text-[11px] font-bold transition-all cursor-default border-r border-black/20 last:border-r-0`}
+                  className={`gantt-block relative flex items-center justify-center ${isIdle ? "bg-slate-100 text-slate-400 font-normal" : (processColorMap[block.process] || colors.bg) + " text-white"} text-xs font-bold transition-all cursor-default border-r border-slate-200 last:border-r-0`}
                   style={{ width: `${Math.max(width, 2)}%` }}
                   title={`${block.process}: ${block.start} → ${block.end}`}
                 >
-                  {width > 5 && (
-                    <span className="truncate px-1">{isIdle ? "💤" : block.process}</span>
+                  {width > 4 && (
+                    <span className={`truncate px-1 ${isIdle ? "font-sans font-semibold tracking-wider text-[10px] uppercase opacity-70" : "font-mono"}`}>
+                      {isIdle ? "Idle" : block.process}
+                    </span>
                   )}
                 </div>
               );
             })}
           </div>
 
-          {/* Time axis — deduplicated markers */}
-          <div className="relative h-6 mt-1">
+          {/* Time axis */}
+          <div className="relative h-6 mt-2 font-mono">
             {(() => {
               const seen = new Set();
               return gantt.map((block, idx) => {
@@ -101,7 +103,7 @@ export default function GanttChart({ gantt, algorithmKey, title }) {
                 return (
                   <span
                     key={`start-${idx}`}
-                    className="absolute text-[9px] text-slate-500 font-mono -translate-x-1/2"
+                    className="absolute text-[10px] text-slate-500 font-semibold -translate-x-1/2"
                     style={{ left: `${leftPercent}%`, top: 0 }}
                   >
                     {block.start}
@@ -111,7 +113,7 @@ export default function GanttChart({ gantt, algorithmKey, title }) {
             })()}
             {/* End marker for last block */}
             <span
-              className="absolute text-[9px] text-slate-500 font-mono -translate-x-1/2"
+              className="absolute text-[10px] text-slate-500 font-semibold -translate-x-1/2"
               style={{ left: "100%", top: 0 }}
             >
               {totalTime}

@@ -9,12 +9,12 @@ export default function ProcessTable({ processes, onChange, onRemove }) {
 
   if (processes.length === 0) {
     return (
-      <div className="text-center py-8 text-slate-500">
-        <svg className="w-12 h-12 mx-auto mb-3 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div className="text-center py-10 text-slate-500 bg-surface-850 rounded-xl border border-dashed border-surface-800">
+        <svg className="w-10 h-10 mx-auto mb-3 opacity-40 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
         </svg>
-        <p className="text-sm">No processes added yet</p>
-        <p className="text-xs mt-1 text-slate-600">Click "Add Process" or "Sample Data" to begin</p>
+        <p className="text-sm font-semibold text-slate-700">No processes added yet</p>
+        <p className="text-xs mt-1 text-slate-500">Click "Add Process" or "Sample Data" to begin</p>
       </div>
     );
   }
@@ -23,68 +23,69 @@ export default function ProcessTable({ processes, onChange, onRemove }) {
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-slate-400 text-xs uppercase tracking-wider">
-            <th className="text-left py-3 px-3 font-semibold">Process ID</th>
-            <th className="text-left py-3 px-3 font-semibold">Arrival Time</th>
-            <th className="text-left py-3 px-3 font-semibold">Burst Time</th>
-            <th className="text-left py-3 px-3 font-semibold">Priority</th>
-            <th className="text-center py-3 px-3 font-semibold w-16"></th>
+          <tr className="text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-surface-800">
+            <th className="text-left py-3 px-3">Process ID</th>
+            <th className="text-left py-3 px-3">Arrival Time</th>
+            <th className="text-left py-3 px-3">Burst Time</th>
+            <th className="text-left py-3 px-3">Priority</th>
+            <th className="text-center py-3 px-3 w-16"></th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-800/50">
+        <tbody className="divide-y divide-surface-800">
           {processes.map((proc, idx) => (
             <tr
               key={idx}
-              className="group hover:bg-white/[0.02] transition-colors"
+              className="group hover:bg-slate-50/80 transition-colors"
             >
-              <td className="py-2 px-3">
+              <td className="py-2.5 px-3">
                 <input
                   id={`process-id-${idx}`}
                   type="text"
                   value={proc.id}
                   onChange={(e) => handleChange(idx, "id", e.target.value)}
-                  className="w-full bg-slate-800/60 border border-slate-700/50 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/40 transition placeholder-slate-600"
+                  className="w-full bg-white border border-surface-800 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition placeholder-slate-400 font-mono"
                   placeholder="P1"
                 />
               </td>
-              <td className="py-2 px-3">
+              <td className="py-2.5 px-3">
                 <input
                   id={`arrival-${idx}`}
                   type="number"
                   min="0"
                   value={proc.arrival}
                   onChange={(e) => handleChange(idx, "arrival", e.target.value)}
-                  className="w-full bg-slate-800/60 border border-slate-700/50 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/40 transition placeholder-slate-600"
+                  className="w-full bg-white border border-surface-800 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition placeholder-slate-400 font-mono"
                   placeholder="0"
                 />
               </td>
-              <td className="py-2 px-3">
+              <td className="py-2.5 px-3">
                 <input
                   id={`burst-${idx}`}
                   type="number"
                   min="1"
                   value={proc.burst}
                   onChange={(e) => handleChange(idx, "burst", e.target.value)}
-                  className="w-full bg-slate-800/60 border border-slate-700/50 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/40 transition placeholder-slate-600"
+                  className="w-full bg-white border border-surface-800 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition placeholder-slate-400 font-mono"
                   placeholder="1"
                 />
               </td>
-              <td className="py-2 px-3">
+              <td className="py-2.5 px-3">
                 <input
                   id={`priority-${idx}`}
                   type="number"
                   min="0"
                   value={proc.priority}
                   onChange={(e) => handleChange(idx, "priority", e.target.value)}
-                  className="w-full bg-slate-800/60 border border-slate-700/50 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/40 transition placeholder-slate-600"
+                  className="w-full bg-white border border-surface-800 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition placeholder-slate-400 font-mono"
                   placeholder="0"
                 />
               </td>
-              <td className="py-2 px-3 text-center">
+              <td className="py-2.5 px-3 text-center">
                 <button
                   id={`remove-process-${idx}`}
+                  type="button"
                   onClick={() => onRemove(idx)}
-                  className="p-1.5 rounded-lg text-slate-600 hover:text-red-400 hover:bg-red-500/10 transition-colors opacity-0 group-hover:opacity-100"
+                  className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors opacity-70 group-hover:opacity-100"
                   title="Remove process"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
