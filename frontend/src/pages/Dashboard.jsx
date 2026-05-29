@@ -19,38 +19,36 @@ export default function Dashboard() {
 
   const handleSubmit = useCallback(
     async (processes, quantum) => {
-      // Validate
       if (!processes || processes.length === 0) {
-        addToast("error", "Please add at least one process.");
+        addToast("error", "Harap tambahkan setidaknya satu proses.");
         return;
       }
 
       for (const proc of processes) {
         if (!proc.id || proc.id.trim() === "") {
-          addToast("error", "All processes must have a valid ID.");
+          addToast("error", "Semua proses harus memiliki ID yang valid.");
           return;
         }
         const arrival = Number(proc.arrival);
         const burst = Number(proc.burst);
         const priority = Number(proc.priority);
-
         if (isNaN(arrival) || arrival < 0) {
-          addToast("error", `${proc.id}: Arrival time must be ≥ 0.`);
+          addToast("error", `${proc.id}: Waktu kedatangan harus ≥ 0.`);
           return;
         }
         if (isNaN(burst) || burst <= 0) {
-          addToast("error", `${proc.id}: Burst time must be > 0.`);
+          addToast("error", `${proc.id}: Waktu burst harus > 0.`);
           return;
         }
         if (isNaN(priority) || priority < 0) {
-          addToast("error", `${proc.id}: Priority must be ≥ 0.`);
+          addToast("error", `${proc.id}: Prioritas harus ≥ 0.`);
           return;
         }
       }
 
       const q = Number(quantum);
       if (isNaN(q) || q <= 0) {
-        addToast("error", "Time quantum must be > 0.");
+        addToast("error", "Waktu quantum harus > 0.");
         return;
       }
 
@@ -58,7 +56,7 @@ export default function Dashboard() {
       const ids = processes.map((p) => p.id.trim());
       const uniqueIds = new Set(ids);
       if (uniqueIds.size !== ids.length) {
-        addToast("error", "Duplicate process IDs detected.");
+        addToast("error", "Terdeteksi ID proses ganda.");
         return;
       }
 
@@ -75,10 +73,9 @@ export default function Dashboard() {
 
       try {
         const data = await simulate(payload, q);
-        setSimulationData(data);
-        addToast("success", "Simulation completed successfully!");
+        addToast("success", "Simulasi berhasil diselesaikan!");
       } catch (err) {
-        const msg = err.response?.data?.error || err.message || "An unexpected error occurred.";
+        const msg = err.response?.data?.error || err.message || "Terjadi kesalahan tak terduga.";
         addToast("error", msg);
       } finally {
         setIsLoading(false);
@@ -96,16 +93,16 @@ export default function Dashboard() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-              CPU Scheduling Simulator
+              Simulator Penjadwalan CPU
             </h1>
             <p className="text-xs text-slate-500 mt-1">
-              Analyze and benchmark FCFS, SJF, Round Robin, and Priority algorithms in real time.
+              Analisis dan benchmark algoritma FCFS, SJF, Round Robin, dan Priority secara real-time.
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
             <span className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200 font-mono">v1.2.0</span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Console Ready</span>
+            <span>Konsol Siap</span>
           </div>
         </div>
       </header>
@@ -128,9 +125,9 @@ export default function Dashboard() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <h3 className="text-base font-semibold text-slate-800 mb-2">No simulation data yet</h3>
+              <h3 className="text-base font-semibold text-slate-800 mb-2">Belum ada data simulasi</h3>
               <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-                Add processes using the left form panel and click <strong className="text-slate-700 font-semibold">Run Simulation</strong> to compute and visualize metrics.
+                Tambahkan proses menggunakan panel formulir kiri dan klik <strong className="text-slate-700 font-semibold">Jalankan Simulasi</strong> untuk menghitung dan memvisualisasikan metrik.
               </p>
             </div>
           )}
@@ -141,7 +138,7 @@ export default function Dashboard() {
               <section className="card p-6 shadow-sm border border-surface-800 bg-white">
                 <div className="flex items-center gap-2 mb-6 pb-3 border-b border-surface-800">
                   <span className="w-1.5 h-4 bg-amber-500 rounded-full"></span>
-                  <h2 className="text-sm font-bold text-slate-800 tracking-tight uppercase">Gantt Charts</h2>
+                  <h2 className="text-sm font-bold text-slate-800 tracking-tight uppercase">Bagan Gantt</h2>
                 </div>
                 <div className="space-y-8">
                   {ALGORITHM_KEYS.map((key) => {
@@ -163,7 +160,7 @@ export default function Dashboard() {
               <section className="card p-6 shadow-sm border border-surface-800 bg-white">
                 <div className="flex items-center gap-2 mb-6 pb-3 border-b border-surface-800">
                   <span className="w-1.5 h-4 bg-emerald-500 rounded-full"></span>
-                  <h2 className="text-sm font-bold text-slate-800 tracking-tight uppercase">Performance Comparison</h2>
+                  <h2 className="text-sm font-bold text-slate-800 tracking-tight uppercase">Perbandingan Performa</h2>
                 </div>
                 <ComparisonChart simulationData={simulationData} />
               </section>
@@ -172,7 +169,7 @@ export default function Dashboard() {
               <section className="space-y-6">
                 <div className="flex items-center gap-2 mb-3 pb-3 border-b border-surface-800">
                   <span className="w-1.5 h-4 bg-indigo-500 rounded-full"></span>
-                  <h2 className="text-sm font-bold text-slate-800 tracking-tight uppercase">Detailed Execution Logs</h2>
+                  <h2 className="text-sm font-bold text-slate-800 tracking-tight uppercase">Log Eksekusi Detail</h2>
                 </div>
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                   {ALGORITHM_KEYS.map((key) => {

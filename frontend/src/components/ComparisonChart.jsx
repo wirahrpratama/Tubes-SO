@@ -19,9 +19,9 @@ export default function ComparisonChart({ simulationData }) {
   if (!simulationData) return null;
 
   const charts = [
-    { key: "avg_wt", label: "Average Waiting Time", unit: "ms" },
-    { key: "avg_tat", label: "Average Turnaround Time", unit: "ms" },
-    { key: "avg_rt", label: "Average Response Time", unit: "ms" },
+    { key: "avg_wt", label: "Rata-rata Waktu Tunggu", unit: "ms" },
+    { key: "avg_tat", label: "Rata-rata Turnaround", unit: "ms" },
+    { key: "avg_rt", label: "Rata-rata Respons", unit: "ms" },
     { key: "throughput", label: "Throughput", unit: "p/unit" },
   ];
 

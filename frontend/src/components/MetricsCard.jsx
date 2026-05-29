@@ -15,7 +15,7 @@ export default function MetricsCard({ metrics, algorithmKey }) {
 
   const items = [
     {
-      label: "Avg Waiting",
+      label: "Rata-rata Waktu Tunggu",
       value: metrics.avg_wt,
       icon: (
         <svg className={`w-4 h-4 ${styles.accent}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -24,7 +24,7 @@ export default function MetricsCard({ metrics, algorithmKey }) {
       )
     },
     {
-      label: "Avg Turnaround",
+      label: "Rata-rata Turnaround",
       value: metrics.avg_tat,
       icon: (
         <svg className={`w-4 h-4 ${styles.accent}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -33,7 +33,7 @@ export default function MetricsCard({ metrics, algorithmKey }) {
       )
     },
     {
-      label: "Avg Response",
+      label: "Rata-rata Respons",
       value: metrics.avg_rt,
       icon: (
         <svg className={`w-4 h-4 ${styles.accent}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

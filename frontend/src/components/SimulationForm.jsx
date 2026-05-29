@@ -60,10 +60,10 @@ export default function SimulationForm({ onSubmit, isLoading }) {
             <svg className="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
             </svg>
-            Process List
+            Daftar Proses
           </h2>
           <span className="text-xs text-slate-600 font-semibold bg-surface-850 px-2.5 py-1 rounded-md border border-surface-800">
-            {processes.length} {processes.length === 1 ? "process" : "processes"}
+            {processes.length} proses
           </span>
         </div>
 
@@ -84,7 +84,7 @@ export default function SimulationForm({ onSubmit, isLoading }) {
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
             </svg>
-            Add Process
+            Tambah Proses
           </button>
           <button
             id="sample-data-btn"
@@ -95,7 +95,7 @@ export default function SimulationForm({ onSubmit, isLoading }) {
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
             </svg>
-            Sample Data
+            Data Contoh
           </button>
           <button
             id="reset-btn"
@@ -119,7 +119,7 @@ export default function SimulationForm({ onSubmit, isLoading }) {
             <svg className="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            Time Quantum
+            Waktu Quantum
             <span className="text-xs font-medium text-slate-500 ml-1">(Round Robin)</span>
           </label>
           <input
@@ -144,7 +144,7 @@ export default function SimulationForm({ onSubmit, isLoading }) {
             {isLoading ? (
               <>
                 <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                Simulating...
+                Mensimulasikan...
               </>
             ) : (
               <>
@@ -152,7 +152,7 @@ export default function SimulationForm({ onSubmit, isLoading }) {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                Run Simulation
+                Jalankan Simulasi
               </>
             )}
           </button>

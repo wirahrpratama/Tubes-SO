@@ -1,7 +1,7 @@
 from .metrics import compute_metrics
 
 def run_sjf(processes):
-  
+
     procs = [p.copy() for p in processes]
     n = len(procs)
     completed = [False] * n

@@ -13,8 +13,8 @@ export default function ProcessTable({ processes, onChange, onRemove }) {
         <svg className="w-10 h-10 mx-auto mb-3 opacity-40 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
         </svg>
-        <p className="text-sm font-semibold text-slate-700">No processes added yet</p>
-        <p className="text-xs mt-1 text-slate-500">Click "Add Process" or "Sample Data" to begin</p>
+        <p className="text-sm font-semibold text-slate-700">Belum ada proses ditambahkan</p>
+        <p className="text-xs mt-1 text-slate-500">Klik "Tambah Proses" atau "Data Contoh" untuk memulai</p>
       </div>
     );
   }
@@ -24,10 +24,10 @@ export default function ProcessTable({ processes, onChange, onRemove }) {
       <table className="w-full text-sm">
         <thead>
           <tr className="text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-surface-800">
-            <th className="text-left py-3 px-3">Process ID</th>
-            <th className="text-left py-3 px-3">Arrival Time</th>
-            <th className="text-left py-3 px-3">Burst Time</th>
-            <th className="text-left py-3 px-3">Priority</th>
+            <th className="text-left py-3 px-3">ID Proses</th>
+            <th className="text-left py-3 px-3">Waktu Kedatangan</th>
+            <th className="text-left py-3 px-3">Waktu Burst</th>
+            <th className="text-left py-3 px-3">Prioritas</th>
             <th className="text-center py-3 px-3 w-16"></th>
           </tr>
         </thead>
@@ -86,7 +86,7 @@ export default function ProcessTable({ processes, onChange, onRemove }) {
                   type="button"
                   onClick={() => onRemove(idx)}
                   className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors opacity-70 group-hover:opacity-100"
-                  title="Remove process"
+                  title="Hapus proses"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

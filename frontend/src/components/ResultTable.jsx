@@ -27,13 +27,13 @@ export default function ResultTable({ title, results, color, algorithmKey }) {
           <thead>
             <tr className="text-slate-500 uppercase tracking-wider border-b border-surface-800 font-semibold text-[11px]">
               <th className="py-2.5 px-2">PID</th>
-              <th className="text-center py-2.5 px-2">Arrival</th>
+              <th className="text-center py-2.5 px-2">Kedatangan</th>
               <th className="text-center py-2.5 px-2">Burst</th>
-              <th className="text-center py-2.5 px-2">Start</th>
-              <th className="text-center py-2.5 px-2">Finish</th>
-              <th className="text-center py-2.5 px-2">Waiting</th>
+              <th className="text-center py-2.5 px-2">Mulai</th>
+              <th className="text-center py-2.5 px-2">Selesai</th>
+              <th className="text-center py-2.5 px-2">Tunggu</th>
               <th className="text-center py-2.5 px-2">Turnaround</th>
-              <th className="text-center py-2.5 px-2">Response</th>
+              <th className="text-center py-2.5 px-2">Respons</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-surface-800 font-mono">

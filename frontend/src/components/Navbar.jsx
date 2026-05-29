@@ -20,10 +20,10 @@ export default function Navbar() {
             </div>
             <div>
               <h1 className="text-base font-bold tracking-tight text-slate-900">
-                CPU Scheduler
+                Penjadwal CPU
               </h1>
               <p className="text-[11px] text-slate-500 font-semibold tracking-wider uppercase -mt-0.5">
-                Simulator & Analyzer
+                Simulator & Analisator
               </p>
             </div>
           </div>
@@ -32,7 +32,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 border border-indigo-100">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-              OS Scheduling
+              Penjadwalan OS
             </span>
           </div>
         </div>

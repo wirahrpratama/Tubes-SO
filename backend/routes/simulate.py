@@ -6,16 +6,16 @@ simulate_bp = Blueprint("simulate", __name__)
 
 def validate_processes(data):
     if not data:
-        return None, None, "Request body is required."
+        return None, None, "Body request diperlukan."
 
     processes = data.get("processes")
     quantum = data.get("quantum", 1)
 
     if not processes or not isinstance(processes, list) or len(processes) == 0:
-        return None, None, "At least one process is required."
+        return None, None, "Setidaknya satu proses diperlukan."
 
     if not isinstance(quantum, (int, float)) or quantum <= 0:
-        return None, None, "Quantum must be a positive number."
+        return None, None, "Quantum harus berupa angka positif."
 
     quantum = int(quantum)
 
@@ -27,20 +27,20 @@ def validate_processes(data):
         priority = proc.get("priority")
 
         if not pid or not isinstance(pid, str):
-            return None, None, f"Process {i + 1}: 'id' must be a non-empty string."
+            return None, None, f"Proses {i + 1}: 'id' harus berupa string yang tidak kosong."
 
         if pid in seen_ids:
-            return None, None, f"Duplicate process ID: {pid}."
+            return None, None, f"ID proses ganda: {pid}."
         seen_ids.add(pid)
 
         if arrival is None or not isinstance(arrival, (int, float)) or arrival < 0:
-            return None, None, f"Process {pid}: 'arrival' must be a non-negative number."
+            return None, None, f"Proses {pid}: 'arrival' harus berupa angka non-negatif."
 
         if burst is None or not isinstance(burst, (int, float)) or burst <= 0:
-            return None, None, f"Process {pid}: 'burst' must be a positive number."
+            return None, None, f"Proses {pid}: 'burst' harus berupa angka positif."
 
         if priority is None or not isinstance(priority, (int, float)) or priority < 0:
-            return None, None, f"Process {pid}: 'priority' must be a non-negative number."
+            return None, None, f"Proses {pid}: 'priority' harus berupa angka non-negatif."
 
     # Normalize to ints
     normalized = []
@@ -60,7 +60,7 @@ def simulate():
     try:
         data = request.get_json(force=True)
     except Exception:
-        return jsonify({"error": "Invalid JSON in request body."}), 400
+        return jsonify({"error": "JSON tidak valid dalam body request."}), 400
 
     processes, quantum, error = validate_processes(data)
     if error:
@@ -80,4 +80,4 @@ def simulate():
         }), 200
 
     except Exception as e:
-        return jsonify({"error": f"Simulation error: {str(e)}"}), 500
+        return jsonify({"error": f"Kesalahan simulasi: {str(e)}"}), 500
