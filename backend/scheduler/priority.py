@@ -1,22 +1,5 @@
-"""
-Priority Scheduling (Non-Preemptive) CPU Scheduling Algorithm.
-Among arrived processes, the one with the lowest priority number
-(= highest priority) is selected first.
-"""
-
 from .metrics import compute_metrics
-
-
 def run_priority(processes):
-    """
-    Run Priority Non-Preemptive scheduling on a list of processes.
-
-    Args:
-        processes: list of dicts with keys: id, arrival, burst, priority
-
-    Returns:
-        dict with keys: results, metrics, gantt
-    """
     procs = [p.copy() for p in processes]
     n = len(procs)
     completed = [False] * n

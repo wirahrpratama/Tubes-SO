@@ -1,27 +1,7 @@
-"""
-Round Robin CPU Scheduling Algorithm.
-Preemptive with a fixed time quantum.
-
-BUG FIX: The original `while queue:` loop fails if no process has arrived
-at t=0. This implementation uses `while done < n` with proper idle handling
-so the scheduler continues even when the ready queue is temporarily empty.
-"""
-
 from collections import deque
 from .metrics import compute_metrics
 
-
 def run_round_robin(processes, quantum):
-    """
-    Run Round Robin scheduling on a list of processes.
-
-    Args:
-        processes: list of dicts with keys: id, arrival, burst, priority
-        quantum: time quantum (must be > 0)
-
-    Returns:
-        dict with keys: results, metrics, gantt
-    """
     # Sort processes by arrival time, then by ID for deterministic order
     procs = sorted(processes, key=lambda p: (p["arrival"], p["id"]))
     n = len(procs)

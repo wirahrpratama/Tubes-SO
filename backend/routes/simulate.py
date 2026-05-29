@@ -1,8 +1,3 @@
-"""
-Simulation route — POST /simulate
-Validates input, runs all 4 scheduling algorithms, returns combined results.
-"""
-
 from flask import Blueprint, request, jsonify
 from scheduler import run_fcfs, run_sjf, run_round_robin, run_priority
 
@@ -10,13 +5,6 @@ simulate_bp = Blueprint("simulate", __name__)
 
 
 def validate_processes(data):
-    """
-    Validate the incoming request payload.
-
-    Returns:
-        (processes, quantum, error_message)
-        error_message is None if valid.
-    """
     if not data:
         return None, None, "Request body is required."
 
@@ -69,7 +57,6 @@ def validate_processes(data):
 
 @simulate_bp.route("/simulate", methods=["POST"])
 def simulate():
-    """Handle POST /simulate — run all scheduling algorithms."""
     try:
         data = request.get_json(force=True)
     except Exception:

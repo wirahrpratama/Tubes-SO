@@ -1,21 +1,7 @@
-"""
-Shortest Job First (SJF) Non-Preemptive CPU Scheduling Algorithm.
-Among processes that have arrived, the one with the shortest burst is selected.
-"""
-
 from .metrics import compute_metrics
 
-
 def run_sjf(processes):
-    """
-    Run SJF Non-Preemptive scheduling on a list of processes.
-
-    Args:
-        processes: list of dicts with keys: id, arrival, burst, priority
-
-    Returns:
-        dict with keys: results, metrics, gantt
-    """
+  
     procs = [p.copy() for p in processes]
     n = len(procs)
     completed = [False] * n

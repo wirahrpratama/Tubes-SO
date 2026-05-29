@@ -1,20 +1,4 @@
-"""
-Shared metrics computation for all scheduling algorithms.
-"""
-
-
 def compute_metrics(results):
-    """
-    Compute average waiting time, turnaround time, response time,
-    and throughput from a list of process results.
-
-    Args:
-        results: list of dicts, each with keys:
-            id, arrival, burst, start, finish, waiting, turnaround, response
-
-    Returns:
-        dict with avg_wt, avg_tat, avg_rt, throughput
-    """
     n = len(results)
     if n == 0:
         return {

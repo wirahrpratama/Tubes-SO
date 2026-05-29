@@ -1,21 +1,5 @@
-"""
-First Come First Served (FCFS) CPU Scheduling Algorithm.
-Non-preemptive. Processes are executed in order of arrival time.
-"""
-
 from .metrics import compute_metrics
-
-
 def run_fcfs(processes):
-    """
-    Run FCFS scheduling on a list of processes.
-
-    Args:
-        processes: list of dicts with keys: id, arrival, burst, priority
-
-    Returns:
-        dict with keys: results, metrics, gantt
-    """
     # Sort by arrival time, break ties by process ID
     procs = sorted(processes, key=lambda p: (p["arrival"], p["id"]))
 
