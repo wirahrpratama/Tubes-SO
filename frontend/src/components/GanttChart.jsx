@@ -82,8 +82,8 @@ export default function GanttChart({ gantt, algorithmKey, title }) {
                   style={{ width: `${Math.max(width, 2)}%` }}
                   title={`${block.process}: ${block.start} → ${block.end}`}
                 >
-                  {width > 4 && (
-                    <span className={`truncate px-1 ${isIdle ? "font-sans font-semibold tracking-wider text-[10px] uppercase opacity-70" : "font-mono"}`}>
+                  {width > (isIdle ? 4.5 : 1.5) && (
+                    <span className={`truncate px-0.5 ${isIdle ? "font-sans font-semibold tracking-wider text-[10px] uppercase opacity-70" : "font-mono text-[10px]"}`}>
                       {isIdle ? "Idle" : block.process}
                     </span>
                   )}

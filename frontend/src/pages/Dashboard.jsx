@@ -73,6 +73,7 @@ export default function Dashboard() {
 
       try {
         const data = await simulate(payload, q);
+        setSimulationData(data);
         addToast("success", "Simulasi berhasil diselesaikan!");
       } catch (err) {
         const msg = err.response?.data?.error || err.message || "Terjadi kesalahan tak terduga.";
